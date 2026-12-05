@@ -345,17 +345,20 @@ func (t *tuneshine) displayTrack(username string, track scrobbler.TrackInfo, cfg
 
 // uploadTrackImage fetches artwork via SubsonicAPI and POSTs to Tuneshine (or Hub).
 func uploadTrackImage(username string, track scrobbler.TrackInfo, cfg pluginConfig) error {
-	// Size hint: request 64px for Direct mode, 300px for Hub mode
+	// Size hint: request 64px for Direct mode, 128px for Hub mode (preserves center-crop margin without 300px IPC overhead)
 	sizeHint := tuneshineSize
 	if cfg.Mode == "hub" {
-		sizeHint = 300
+		sizeHint = 128
 	}
 
-	_, imageData, err := host.SubsonicAPICallRaw(
+	respContentType, imageData, err := host.SubsonicAPICallRaw(
 		fmt.Sprintf("/getCoverArt?u=%s&id=%s&size=%d", url.QueryEscape(username), url.QueryEscape(track.ID), sizeHint),
 	)
 	if err != nil {
 		return fmt.Errorf("failed to fetch artwork: %w", err)
+	}
+	if len(imageData) == 0 || (respContentType != "" && !strings.HasPrefix(strings.ToLower(respContentType), "image/")) {
+		return nil
 	}
 
 	meta := trackMetadata{

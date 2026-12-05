@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file.
 
+## [0.4.11] - 2026-12-05
+
+### Fixed
+
+- **Performance:** Requested 128px cover art instead of 300px in Hub mode to cut WASM IPC and Hub decode overhead, and skipped empty or non-image `getCoverArt` responses before uploading or converting.
+
 ## [0.4.10] - 2026-11-11
 
 ### Fixed

@@ -216,7 +216,7 @@ func TestNowPlaying(t *testing.T) {
 	host.CacheMock.On("SetString", cacheKeyLastTrack, "track&123/a b", int64(cacheTTLSeconds)).Return(nil)
 
 	testImg := createTestPNG(64, 64)
-	host.SubsonicAPIMock.On("CallRaw", "/getCoverArt?u=test+user%26name&id=track%26123%2Fa+b&size=300").
+	host.SubsonicAPIMock.On("CallRaw", "/getCoverArt?u=test+user%26name&id=track%26123%2Fa+b&size=128").
 		Return("image/png", testImg, nil)
 
 	host.HTTPMock.On("Send", mock.MatchedBy(func(req host.HTTPRequest) bool {
