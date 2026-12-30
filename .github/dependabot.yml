@@ -16,6 +16,9 @@ updates:
       interval: monthly
     commit-message:
       prefix: deps
+    ignore:
+      # Published without version tags, which Dependabot can't resolve
+      - dependency-name: github.com/navidrome/navidrome/plugins/pdk/go
     groups:
       # 0.x releases can break in a minor bump, so auto-merge leaves this group for review
       zero-version:
