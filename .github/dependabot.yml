@@ -6,9 +6,23 @@ updates:
       interval: monthly
     commit-message:
       prefix: ci
+    groups:
+      actions:
+        patterns: ["*"]
+        update-types: [minor, patch]
   - package-ecosystem: gomod
     directory: /
     schedule:
       interval: monthly
     commit-message:
       prefix: deps
+    groups:
+      # 0.x releases can break in a minor bump, so auto-merge leaves this group for review
+      zero-version:
+        patterns:
+          - "golang.org/x/*"
+          - "github.com/navidrome/*"
+          - "github.com/stretchr/objx"
+      stable:
+        patterns: ["*"]
+        update-types: [minor, patch]
